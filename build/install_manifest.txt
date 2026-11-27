@@ -1,2 +1,0 @@
-/home/elav/.local/bin/krestore
-/home/elav/.local/share/applications/org.kde.krestore.desktop

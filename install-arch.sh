@@ -6,6 +6,7 @@ TMP_DIR="$(mktemp -d /tmp/krestore-arch.XXXXXX)"
 
 cleanup() {
     rm -rf "${TMP_DIR}" \
+           "${ROOT_DIR}/build" \
            "${ROOT_DIR}/pkg" \
            "${ROOT_DIR}/src/build" \
            "${ROOT_DIR}"/krestore-*.pkg.tar.zst

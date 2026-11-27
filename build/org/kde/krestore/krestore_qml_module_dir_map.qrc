@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/">
-    <file alias="/qt/qml/org/kde/krestore">/home/elav/Developer/KRestore/build/org/kde/krestore</file>
-
-  </qresource>
-</RCC>

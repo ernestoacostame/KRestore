@@ -1,2 +1,0 @@
-/home/elav/Developer/KRestore/build/krestore_autogen/include/../UVLADIE3JM/moc_snapshotmanager.cpp.json
-/home/elav/Developer/KRestore/build/krestore_autogen/include/../UVLADIE3JM/moc_snapshotmodel.cpp.json
