@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="/qt/qml/org/kde/krestore/">
+    <file alias="Main.qml">/home/elav/Developer/KRestore/src/qml/Main.qml</file>
+    <file alias="SnapshotCard.qml">/home/elav/Developer/KRestore/src/qml/SnapshotCard.qml</file>
+    <file alias="CreateSnapshotDialog.qml">/home/elav/Developer/KRestore/src/qml/CreateSnapshotDialog.qml</file>
+    <file alias="ApplyScriptDialog.qml">/home/elav/Developer/KRestore/src/qml/ApplyScriptDialog.qml</file>
+  </qresource>
+</RCC>
+

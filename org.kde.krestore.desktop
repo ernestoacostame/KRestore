@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=KRestore
+GenericName=Plasma Configuration Snapshots
+GenericName[es]=Instantáneas de Configuración de Plasma
+Comment=Save, switch, and restore KDE Plasma desktop snapshots
+Comment[es]=Guarda, cambia y restaura configuraciones de KDE Plasma
+Exec=/home/elav/.local/bin/krestore
+Icon=document-revert
+Type=Application
+Categories=Qt;KDE;System;Settings;
+Keywords=plasma;snapshot;backup;restore;theme;wallpaper;config;
+SingleMainWindow=true
