@@ -8,6 +8,21 @@ Kirigami.ScrollablePage {
     id: page
     title: i18n("Wallpapers")
 
+    titleDelegate: RowLayout {
+        spacing: Kirigami.Units.smallSpacing
+        QQC2.ToolButton {
+            icon.name: globalDrawer.drawerOpen ? "sidebar-collapse-left" : "sidebar-expand-left"
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.text: globalDrawer.drawerOpen ? i18n("Ocultar panel lateral") : i18n("Mostrar panel lateral")
+            onClicked: globalDrawer.drawerOpen = !globalDrawer.drawerOpen
+        }
+        Kirigami.Heading {
+            text: page.title
+            elide: Text.ElideRight
+            Layout.fillWidth: true
+        }
+    }
+
     actions: [
         Kirigami.Action {
             text: i18n("Actualizar lista")

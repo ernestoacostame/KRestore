@@ -316,7 +316,7 @@ msgid "Layout"
 msgstr "Layout"
 
 msgid "Idioma / Language:"
-msgstr "Language / Idioma:"
+msgstr "Language:"
 
 msgid "Sistema"
 msgstr "System"
@@ -434,3 +434,9 @@ msgstr "New Wallpaper"
 
 msgid "Añadir imagen local"
 msgstr "Add local image"
+
+msgid "Ocultar panel lateral"
+msgstr "Hide sidebar"
+
+msgid "Mostrar panel lateral"
+msgstr "Show sidebar"

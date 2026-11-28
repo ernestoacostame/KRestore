@@ -376,7 +376,7 @@ msgstr "Incluir paquetes de iconos locales (~/.local/share/icons) — puede ocup
 
 #: /home/elav/Developer/KRestore/src/qml/LayoutPage.qml:8
 msgid "Layout del Escritorio"
-msgstr "Layout del Escritorio"
+msgstr "Diseño del Escritorio"
 
 #: /home/elav/Developer/KRestore/src/qml/LayoutPage.qml:14
 msgid "Panel superior con menú de aplicaciones, menú global, separador y bandeja del sistema. Dock inferior flotante con gestor de tareas solo iconos."
@@ -419,15 +419,15 @@ msgstr "Global"
 #: /home/elav/Developer/KRestore/src/qml/Main.qml:65
 #: /home/elav/Developer/KRestore/src/qml/WallpapersPage.qml:9
 msgid "Wallpapers"
-msgstr "Wallpapers"
+msgstr "Fondos de pantalla"
 
 #: /home/elav/Developer/KRestore/src/qml/Main.qml:74
 msgid "Layout"
-msgstr "Layout"
+msgstr "Diseño"
 
 #: /home/elav/Developer/KRestore/src/qml/Main.qml:87
 msgid "Idioma / Language:"
-msgstr "Idioma / Language:"
+msgstr "Idioma:"
 
 #: /home/elav/Developer/KRestore/src/qml/Main.qml:97
 msgid "Sistema"
@@ -579,8 +579,14 @@ msgstr "Pantalla de login (pedirá contraseña)"
 
 #: /home/elav/Developer/KRestore/src/qml/WallpapersPage.qml:151
 msgid "Nuevo Wallpaper"
-msgstr "Nuevo Wallpaper"
+msgstr "Nuevo Fondo"
 
 #: /home/elav/Developer/KRestore/src/qml/WallpapersPage.qml:158
 msgid "Añadir imagen local"
 msgstr "Añadir imagen local"
+
+msgid "Ocultar panel lateral"
+msgstr "Ocultar panel lateral"
+
+msgid "Mostrar panel lateral"
+msgstr "Mostrar panel lateral"

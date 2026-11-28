@@ -47,9 +47,8 @@ Kirigami.ApplicationWindow {
         title: i18n("KRestore")
         titleIcon: "document-revert"
         modal: !root.wideScreen
-        collapsible: true
-        collapsed: false
-        width: 210
+        collapsible: false
+        width: 220
 
         actions: [
             Kirigami.Action {
@@ -81,36 +80,46 @@ Kirigami.ApplicationWindow {
             }
         ]
 
-        footer: ColumnLayout {
-            spacing: 4
-            QQC2.Label {
-                text: i18n("Idioma / Language:")
-                font: Kirigami.Theme.smallFont
-                opacity: 0.75
-            }
-            QQC2.ComboBox {
-                id: langCombo
-                Layout.fillWidth: true
-                textRole: "label"
-                valueRole: "code"
-                model: [
-                    { code: "system", label: i18n("Sistema") },
-                    { code: "es", label: "Español" },
-                    { code: "en", label: "English" }
-                ]
-                Component.onCompleted: {
-                    var cur = snapshotManager.uiLanguage()
-                    for (var i = 0; i < model.length; i++) {
-                        if (model[i].code === cur) {
-                            currentIndex = i
-                            break
+        footer: Item {
+            implicitHeight: langCol.implicitHeight + Kirigami.Units.largeSpacing * 2
+            ColumnLayout {
+                id: langCol
+                anchors.fill: parent
+                anchors.leftMargin: Kirigami.Units.largeSpacing
+                anchors.rightMargin: Kirigami.Units.largeSpacing
+                anchors.topMargin: Kirigami.Units.smallSpacing
+                anchors.bottomMargin: Kirigami.Units.largeSpacing
+                spacing: 4
+
+                QQC2.Label {
+                    text: i18n("Idioma / Language:")
+                    font: Kirigami.Theme.smallFont
+                    opacity: 0.75
+                }
+                QQC2.ComboBox {
+                    id: langCombo
+                    Layout.fillWidth: true
+                    textRole: "label"
+                    valueRole: "code"
+                    model: [
+                        { code: "system", label: i18n("Sistema") },
+                        { code: "es", label: "Español" },
+                        { code: "en", label: "English" }
+                    ]
+                    Component.onCompleted: {
+                        var cur = snapshotManager.uiLanguage()
+                        for (var i = 0; i < model.length; i++) {
+                            if (model[i].code === cur) {
+                                currentIndex = i
+                                break
+                            }
                         }
                     }
-                }
-                onActivated: {
-                    var chosen = model[currentIndex].code
-                    if (chosen !== snapshotManager.uiLanguage()) {
-                        snapshotManager.setUiLanguage(chosen)
+                    onActivated: {
+                        var chosen = model[currentIndex].code
+                        if (chosen !== snapshotManager.uiLanguage()) {
+                            snapshotManager.setUiLanguage(chosen)
+                        }
                     }
                 }
             }
@@ -231,6 +240,21 @@ Kirigami.ApplicationWindow {
         Kirigami.ScrollablePage {
             id: globalPage
             title: i18n("Global — Snapshots de Plasma")
+
+            titleDelegate: RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+                QQC2.ToolButton {
+                    icon.name: drawer.drawerOpen ? "sidebar-collapse-left" : "sidebar-expand-left"
+                    QQC2.ToolTip.visible: hovered
+                    QQC2.ToolTip.text: drawer.drawerOpen ? i18n("Ocultar panel lateral") : i18n("Mostrar panel lateral")
+                    onClicked: drawer.drawerOpen = !drawer.drawerOpen
+                }
+                Kirigami.Heading {
+                    text: globalPage.title
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+            }
 
             actions: [
                 Kirigami.Action {
