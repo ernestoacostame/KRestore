@@ -1,0 +1,228 @@
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+
+Kirigami.ScrollablePage {
+    id: page
+    title: i18n("Layout del Escritorio")
+
+    property var layouts: [
+        {
+            id: "macos",
+            name: i18n("Estilo macOS"),
+            subtitle: i18n("Panel superior con menú de aplicaciones, menú global, separador y bandeja del sistema. Dock inferior flotante con gestor de tareas solo iconos.")
+        },
+        {
+            id: "win11",
+            name: i18n("Estilo Windows 11"),
+            subtitle: i18n("Panel inferior con menú de aplicaciones y gestor de tareas solo iconos centrados, más bandeja del sistema y reloj a la derecha.")
+        },
+        {
+            id: "win10",
+            name: i18n("Estilo Windows 10"),
+            subtitle: i18n("Panel inferior clásico con lanzador de aplicaciones a la izquierda, gestor de tareas tradicional con etiquetas y bandeja a la derecha.")
+        }
+    ]
+
+    function applySelectedLayout(layoutId, layoutName) {
+        if (backupBeforeLayout.checked) {
+            var now = new Date()
+            var pad = function(n) { return n < 10 ? "0" + n : String(n) }
+            var snapName = i18n("Antes de %1 (%2/%3 %4:%5)",
+                                layoutName,
+                                pad(now.getDate()), pad(now.getMonth() + 1),
+                                pad(now.getHours()), pad(now.getMinutes()))
+            snapshotManager.createSnapshot(snapName, i18n("Respaldo automático antes de cambiar layout"), false, false, true)
+        }
+        wallpaperLayoutManager.applyLayout(layoutId)
+    }
+
+    ColumnLayout {
+        width: parent.width
+        spacing: Kirigami.Units.largeSpacing
+
+        Kirigami.AbstractCard {
+            Layout.fillWidth: true
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.mediumSpacing
+                Kirigami.Icon {
+                    source: "preferences-desktop-display"
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                }
+                QQC2.CheckBox {
+                    id: backupBeforeLayout
+                    Layout.fillWidth: true
+                    text: i18n("Crear snapshot rápido de respaldo antes de cambiar el layout")
+                    checked: true
+                }
+            }
+        }
+
+        GridLayout {
+            Layout.fillWidth: true
+            columns: Math.max(1, Math.floor((page.width - Kirigami.Units.largeSpacing * 2) / 300))
+            columnSpacing: Kirigami.Units.largeSpacing
+            rowSpacing: Kirigami.Units.largeSpacing
+
+            Repeater {
+                model: page.layouts
+
+                delegate: Kirigami.AbstractCard {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 300
+                    Layout.alignment: Qt.AlignTop
+
+                    contentItem: ColumnLayout {
+                        spacing: Kirigami.Units.mediumSpacing
+
+                        // Visual wireframe preview of the layout
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 160
+                            radius: Kirigami.Units.smallSpacing
+                            color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.14)
+                            border.width: 1
+                            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2)
+                            clip: true
+
+                            // Top bar (macOS only)
+                            Rectangle {
+                                visible: modelData.id === "macos"
+                                anchors.top: parent.top
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                height: 18
+                                color: Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g, Kirigami.Theme.backgroundColor.b, 0.9)
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 6
+                                    anchors.rightMargin: 6
+                                    spacing: 6
+                                    Rectangle { width: 10; height: 10; radius: 5; color: Kirigami.Theme.highlightColor }
+                                    Rectangle { width: 42; height: 6; radius: 2; color: Kirigami.Theme.textColor; opacity: 0.5 }
+                                    Item { Layout.fillWidth: true }
+                                    Rectangle { width: 28; height: 6; radius: 2; color: Kirigami.Theme.textColor; opacity: 0.5 }
+                                }
+                            }
+
+                            // Fake window in the middle
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: parent.width * 0.55
+                                height: parent.height * 0.45
+                                radius: 6
+                                color: Kirigami.Theme.backgroundColor
+                                border.width: 1
+                                border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.25)
+                                opacity: 0.85
+                            }
+
+                            // macOS floating bottom dock
+                            Rectangle {
+                                visible: modelData.id === "macos"
+                                anchors.bottom: parent.bottom
+                                anchors.bottomMargin: 8
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                width: 120
+                                height: 24
+                                radius: 8
+                                color: Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g, Kirigami.Theme.backgroundColor.b, 0.92)
+                                border.width: 1
+                                border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2)
+
+                                Row {
+                                    anchors.centerIn: parent
+                                    spacing: 6
+                                    Repeater {
+                                        model: 5
+                                        Rectangle { width: 14; height: 14; radius: 4; color: Kirigami.Theme.highlightColor; opacity: 0.85 }
+                                    }
+                                }
+                            }
+
+                            // Windows 11 centered bottom panel
+                            Rectangle {
+                                visible: modelData.id === "win11"
+                                anchors.bottom: parent.bottom
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                height: 24
+                                color: Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g, Kirigami.Theme.backgroundColor.b, 0.92)
+
+                                Row {
+                                    anchors.centerIn: parent
+                                    spacing: 6
+                                    Rectangle { width: 14; height: 14; radius: 3; color: Kirigami.Theme.highlightColor }
+                                    Repeater {
+                                        model: 4
+                                        Rectangle { width: 14; height: 14; radius: 3; color: Kirigami.Theme.textColor; opacity: 0.45 }
+                                    }
+                                }
+                                Rectangle {
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 28; height: 6; radius: 2
+                                    color: Kirigami.Theme.textColor; opacity: 0.5
+                                }
+                            }
+
+                            // Windows 10 left-aligned bottom panel
+                            Rectangle {
+                                visible: modelData.id === "win10"
+                                anchors.bottom: parent.bottom
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                height: 24
+                                color: Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g, Kirigami.Theme.backgroundColor.b, 0.92)
+
+                                Row {
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    spacing: 6
+                                    Rectangle { width: 14; height: 14; radius: 2; color: Kirigami.Theme.highlightColor }
+                                    Repeater {
+                                        model: 3
+                                        Rectangle { width: 32; height: 12; radius: 2; color: Kirigami.Theme.textColor; opacity: 0.4 }
+                                    }
+                                }
+                                Rectangle {
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 28; height: 6; radius: 2
+                                    color: Kirigami.Theme.textColor; opacity: 0.5
+                                }
+                            }
+                        }
+
+                        Kirigami.Heading {
+                            level: 3
+                            text: modelData.name
+                        }
+
+                        QQC2.Label {
+                            Layout.fillWidth: true
+                            text: modelData.subtitle
+                            wrapMode: Text.WordWrap
+                            opacity: 0.8
+                        }
+
+                        QQC2.Button {
+                            Layout.fillWidth: true
+                            text: i18n("Aplicar")
+                            icon.name: "dialog-ok-apply"
+                            highlighted: true
+                            enabled: !wallpaperLayoutManager.busy && !snapshotManager.busy
+                            onClicked: page.applySelectedLayout(modelData.id, modelData.name)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

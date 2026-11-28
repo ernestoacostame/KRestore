@@ -41,6 +41,8 @@ add_executable(krestore
     src/snapshotmanager.cpp
     src/snapshotmodel.h
     src/snapshotmodel.cpp
+    src/wallpaperlayoutmanager.h
+    src/wallpaperlayoutmanager.cpp
 )
 
 qt_policy(SET QTP0001 NEW)
@@ -62,6 +64,14 @@ set_source_files_properties(
     src/qml/ApplyScriptDialog.qml
     PROPERTIES QT_RESOURCE_ALIAS ApplyScriptDialog.qml
 )
+set_source_files_properties(
+    src/qml/WallpapersPage.qml
+    PROPERTIES QT_RESOURCE_ALIAS WallpapersPage.qml
+)
+set_source_files_properties(
+    src/qml/LayoutPage.qml
+    PROPERTIES QT_RESOURCE_ALIAS LayoutPage.qml
+)
 
 qt_add_qml_module(krestore
     URI org.kde.krestore
@@ -71,6 +81,8 @@ qt_add_qml_module(krestore
         src/qml/SnapshotCard.qml
         src/qml/CreateSnapshotDialog.qml
         src/qml/ApplyScriptDialog.qml
+        src/qml/WallpapersPage.qml
+        src/qml/LayoutPage.qml
 )
 
 target_link_libraries(krestore PRIVATE

@@ -1,4 +1,5 @@
 #include "snapshotmanager.h"
+#include "wallpaperlayoutmanager.h"
 
 #include <KAboutData>
 #include <KIconTheme>
@@ -34,10 +35,12 @@ int main(int argc, char *argv[])
     }
 
     SnapshotManager manager;
+    WallpaperLayoutManager wlManager;
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     engine.rootContext()->setContextProperty(QStringLiteral("snapshotManager"), &manager);
+    engine.rootContext()->setContextProperty(QStringLiteral("wallpaperLayoutManager"), &wlManager);
 
     engine.loadFromModule(QStringLiteral("org.kde.krestore"), QStringLiteral("Main"));
     if (engine.rootObjects().isEmpty()) {
