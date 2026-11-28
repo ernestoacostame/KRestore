@@ -15,15 +15,18 @@ Kirigami.ApplicationWindow {
 
     property int currentSection: 0 // 0 = Global, 1 = Wallpapers, 2 = Layout
     property var currentSummary: snapshotManager.inspectCurrentConfig()
+    property bool bannerVisible: false
+    property string bannerText: ""
+    property int bannerType: Kirigami.MessageType.Information
 
     function refreshCurrentSummary() {
         currentSummary = snapshotManager.inspectCurrentConfig()
     }
 
     function showFeedback(success, message) {
-        globalBanner.type = success ? Kirigami.MessageType.Positive : Kirigami.MessageType.Error
-        globalBanner.text = message
-        globalBanner.visible = true
+        bannerType = success ? Kirigami.MessageType.Positive : Kirigami.MessageType.Error
+        bannerText = message
+        bannerVisible = true
     }
 
     Connections {
@@ -200,38 +203,6 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    // Shared global banner & busy bar above pages
-    header: ColumnLayout {
-        spacing: 2
-
-        Kirigami.InlineMessage {
-            id: globalBanner
-            Layout.fillWidth: true
-            Layout.margins: Kirigami.Units.smallSpacing
-            showCloseButton: true
-            visible: false
-        }
-
-        QQC2.ProgressBar {
-            Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.smallSpacing
-            Layout.rightMargin: Kirigami.Units.smallSpacing
-            indeterminate: true
-            visible: snapshotManager.busy || wallpaperLayoutManager.busy
-        }
-
-        QQC2.Label {
-            Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.smallSpacing
-            Layout.rightMargin: Kirigami.Units.smallSpacing
-            text: snapshotManager.busy ? snapshotManager.statusMessage : wallpaperLayoutManager.statusMessage
-            font.italic: true
-            opacity: 0.8
-            visible: (snapshotManager.busy && snapshotManager.statusMessage.length > 0)
-                  || (wallpaperLayoutManager.busy && wallpaperLayoutManager.statusMessage.length > 0)
-        }
-    }
-
     pageStack.initialPage: globalPageComponent
 
     Component {
@@ -274,6 +245,30 @@ Kirigami.ApplicationWindow {
             ColumnLayout {
                 width: parent.width
                 spacing: Kirigami.Units.largeSpacing
+
+                Kirigami.InlineMessage {
+                    Layout.fillWidth: true
+                    type: root.bannerType
+                    text: root.bannerText
+                    visible: root.bannerVisible
+                    showCloseButton: true
+                    onVisibleChanged: if (!visible) root.bannerVisible = false
+                }
+
+                QQC2.ProgressBar {
+                    Layout.fillWidth: true
+                    indeterminate: true
+                    visible: snapshotManager.busy || wallpaperLayoutManager.busy
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    text: snapshotManager.busy ? snapshotManager.statusMessage : wallpaperLayoutManager.statusMessage
+                    font.italic: true
+                    opacity: 0.8
+                    visible: (snapshotManager.busy && snapshotManager.statusMessage.length > 0)
+                          || (wallpaperLayoutManager.busy && wallpaperLayoutManager.statusMessage.length > 0)
+                }
 
                 // Compact current Plasma state bar
                 Kirigami.AbstractCard {

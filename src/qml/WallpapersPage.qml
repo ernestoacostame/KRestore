@@ -48,6 +48,30 @@ Kirigami.ScrollablePage {
         width: parent.width
         spacing: Kirigami.Units.largeSpacing
 
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: root.bannerType
+            text: root.bannerText
+            visible: root.bannerVisible
+            showCloseButton: true
+            onVisibleChanged: if (!visible) root.bannerVisible = false
+        }
+
+        QQC2.ProgressBar {
+            Layout.fillWidth: true
+            indeterminate: true
+            visible: snapshotManager.busy || wallpaperLayoutManager.busy
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            text: snapshotManager.busy ? snapshotManager.statusMessage : wallpaperLayoutManager.statusMessage
+            font.italic: true
+            opacity: 0.8
+            visible: (snapshotManager.busy && snapshotManager.statusMessage.length > 0)
+                  || (wallpaperLayoutManager.busy && wallpaperLayoutManager.statusMessage.length > 0)
+        }
+
         // Target monitor + destination checkboxes (Desktop, Lock Screen, Login Screen)
         Kirigami.AbstractCard {
             Layout.fillWidth: true
