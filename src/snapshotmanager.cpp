@@ -1082,3 +1082,19 @@ QVariantMap SnapshotManager::inspectCurrentConfig() const
         {QStringLiteral("panelCount"), current.panelCount},
     };
 }
+
+QString SnapshotManager::uiLanguage() const
+{
+    KConfig cfg(QStringLiteral("krestorerc"), KConfig::SimpleConfig);
+    return cfg.group(QStringLiteral("General")).readEntry(QStringLiteral("Language"), QStringLiteral("system"));
+}
+
+void SnapshotManager::setUiLanguage(const QString &lang)
+{
+    KConfig cfg(QStringLiteral("krestorerc"), KConfig::SimpleConfig);
+    cfg.group(QStringLiteral("General")).writeEntry(QStringLiteral("Language"), lang);
+    cfg.sync();
+
+    QProcess::startDetached(QCoreApplication::applicationFilePath(), {});
+    QCoreApplication::quit();
+}

@@ -1,0 +1,436 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: krestore 1.0.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, kde-format
+msgid "KRestore"
+msgstr "KRestore"
+
+#, kde-format
+msgid "Gestor de snapshots y restauración para KDE Plasma"
+msgstr "Snapshot and restore manager for KDE Plasma"
+
+#, kde-format
+msgid "© 2026 KRestore"
+msgstr "© 2026 KRestore"
+
+#, kde-format
+msgid "Breeze Oscuro (predeterminado)"
+msgstr "Breeze Dark (default)"
+
+#, kde-format
+msgid "Breeze (predeterminado)"
+msgstr "Breeze (default)"
+
+#, kde-format
+msgid "Snapshot %1"
+msgstr "Snapshot %1"
+
+#, kde-format
+msgid "Creando snapshot «%1»…"
+msgstr "Creating snapshot \"%1\"…"
+
+#, kde-format
+msgid "Snapshot «%1» guardado correctamente."
+msgstr "Snapshot \"%1\" saved successfully."
+
+#, kde-format
+msgid "No se pudo escribir metadata.json del snapshot."
+msgstr "Could not write snapshot metadata.json."
+
+#, kde-format
+msgid "Capturando vista previa del escritorio…"
+msgstr "Capturing desktop preview…"
+
+#, kde-format
+msgid "Captura de vista previa actualizada."
+msgstr "Preview screenshot updated."
+
+#, kde-format
+msgid "No se pudo capturar la pantalla con Spectacle."
+msgstr "Could not capture the screen with Spectacle."
+
+#, kde-format
+msgid "No se pudo cargar la imagen seleccionada."
+msgstr "Could not load the selected image."
+
+#, kde-format
+msgid "Vista previa personalizada guardada."
+msgstr "Custom preview saved."
+
+#, kde-format
+msgid "No se pudo guardar la vista previa."
+msgstr "Could not save the preview."
+
+#, kde-format
+msgid "No se encontró el snapshot seleccionado."
+msgstr "Selected snapshot was not found."
+
+#, kde-format
+msgid "Aplicando snapshot «%1» y recargando Plasma…"
+msgstr "Applying snapshot \"%1\" and reloading Plasma…"
+
+#, kde-format
+msgid "Snapshot «%1» aplicado y Plasma recargado."
+msgstr "Snapshot \"%1\" applied and Plasma reloaded."
+
+#, kde-format
+msgid "Error al restaurar archivos de configuración en ~/.config."
+msgstr "Error restoring configuration files in ~/.config."
+
+#, kde-format
+msgid "Recargando Plasma y KWin…"
+msgstr "Reloading Plasma and KWin…"
+
+#, kde-format
+msgid "Plasma y KWin recargados."
+msgstr "Plasma and KWin reloaded."
+
+#, kde-format
+msgid "Snapshot eliminado."
+msgstr "Snapshot deleted."
+
+#, kde-format
+msgid "No se pudo eliminar el snapshot."
+msgstr "Could not delete snapshot."
+
+#, kde-format
+msgid "La ruta del script o ejecutable no existe: %1"
+msgstr "Script or executable path does not exist: %1"
+
+#, kde-format
+msgid ""
+"▶ Ejecutando: %1\n"
+"\n"
+msgstr ""
+"▶ Running: %1\n"
+"\n"
+
+#, kde-format
+msgid ""
+"\n"
+"✔ Proceso finalizado con código %1.\n"
+msgstr ""
+"\n"
+"✔ Process finished with exit code %1.\n"
+
+#, kde-format
+msgid ""
+"\n"
+"✖ Proceso terminado con error (código %1).\n"
+msgstr ""
+"\n"
+"✖ Process failed with exit code %1.\n"
+
+#, kde-format
+msgid "Respaldo automático (%1)"
+msgstr "Auto backup (%1)"
+
+#, kde-format
+msgid "Creado automáticamente antes de ejecutar %1"
+msgstr "Created automatically before running %1"
+
+#, kde-format
+msgid "Todos los monitores"
+msgstr "All monitors"
+
+#, kde-format
+msgid "No se encontró la imagen seleccionada."
+msgstr "Selected image was not found."
+
+#, kde-format
+msgid "No se pudo copiar el fondo a ~/.local/share/wallpapers."
+msgstr "Could not copy wallpaper to ~/.local/share/wallpapers."
+
+#, kde-format
+msgid "Wallpaper «%1» añadido."
+msgstr "Wallpaper \"%1\" added."
+
+#, kde-format
+msgid "La imagen no existe."
+msgstr "Image does not exist."
+
+#, kde-format
+msgid "No se detectó Plasma Login Manager (/usr/bin/plasmalogin)."
+msgstr "Plasma Login Manager (/usr/bin/plasmalogin) was not detected."
+
+#, kde-format
+msgid "Permisos cancelados o error al actualizar pantalla de login."
+msgstr "Permission canceled or error updating login screen."
+
+#, kde-format
+msgid "Selecciona al menos un destino (Escritorio, Bloqueo o Login)."
+msgstr "Select at least one target (Desktop, Lock Screen, or Login)."
+
+#, kde-format
+msgid "Aplicando fondo de pantalla…"
+msgstr "Applying wallpaper…"
+
+#, kde-format
+msgid "Escritorio"
+msgstr "Desktop"
+
+#, kde-format
+msgid "Pantalla de bloqueo"
+msgstr "Lock Screen"
+
+#, kde-format
+msgid "Pantalla de login"
+msgstr "Login Screen"
+
+#, kde-format
+msgid "Login (%1)"
+msgstr "Login (%1)"
+
+#, kde-format
+msgid "Fondo aplicado en: %1."
+msgstr "Wallpaper applied to: %1."
+
+#, kde-format
+msgid "No se pudo aplicar el fondo: %1."
+msgstr "Could not apply wallpaper: %1."
+
+#, kde-format
+msgid "Aplicado en %1. Error en: %2."
+msgstr "Applied to %1. Failed on: %2."
+
+#, kde-format
+msgid "Estilo macOS"
+msgstr "macOS Style"
+
+#, kde-format
+msgid "Estilo Windows 11"
+msgstr "Windows 11 Style"
+
+#, kde-format
+msgid "Estilo Windows 10"
+msgstr "Windows 10 Style"
+
+#, kde-format
+msgid "Aplicando layout «%1»…"
+msgstr "Applying layout \"%1\"…"
+
+#, kde-format
+msgid "Layout «%1» aplicado."
+msgstr "Layout \"%1\" applied."
+
+#, kde-format
+msgid "No se pudo aplicar el layout (¿plasmashell activo?)."
+msgstr "Could not apply layout (is plasmashell running?)."
+
+msgid "Aplicar Personalización / Script"
+msgstr "Apply Customization / Script"
+
+msgid "Seleccionar script o ejecutable"
+msgstr "Select script or executable"
+
+msgid "Ejecuta un instalador o script de personalización (por ejemplo, el de esta carpeta)."
+msgstr "Run a customization installer or script (for example, the one in this folder)."
+
+msgid "/ruta/al/script/install"
+msgstr "/path/to/script/install"
+
+msgid "Examinar…"
+msgstr "Browse…"
+
+msgid "Crear snapshot de seguridad automáticamente antes de ejecutar"
+msgstr "Automatically create a safety snapshot before running"
+
+msgid "Ejecutar"
+msgstr "Run"
+
+msgid "Detener"
+msgstr "Stop"
+
+msgid "Recargar Plasma"
+msgstr "Reload Plasma"
+
+msgid "La salida del script aparecerá aquí…"
+msgstr "Script output will appear here…"
+
+msgid "Crear Nuevo Snapshot"
+msgstr "Create New Snapshot"
+
+msgid "Guarda tu configuración actual de Plasma y toma una captura de pantalla para la vista previa."
+msgstr "Save your current Plasma configuration and take a desktop screenshot for the preview."
+
+msgid "Nombre del Snapshot:"
+msgstr "Snapshot Name:"
+
+msgid "Ej. Mi Plasma Original"
+msgstr "e.g. My Original Plasma"
+
+msgid "Descripción (opcional):"
+msgstr "Description (optional):"
+
+msgid "Ej. Configuración estable antes de probar temas"
+msgstr "e.g. Stable setup before testing themes"
+
+msgid "Capturar vista previa del escritorio automáticamente (Spectacle)"
+msgstr "Capture desktop preview automatically (Spectacle)"
+
+msgid "Incluir temas, esquemas de color, Aurorae y fondos locales (~/.local/share)"
+msgstr "Include local themes, color schemes, Aurorae, and wallpapers (~/.local/share)"
+
+msgid "Incluir paquetes de iconos locales (~/.local/share/icons) — puede ocupar más espacio"
+msgstr "Include local icon packs (~/.local/share/icons) — may use more disk space"
+
+msgid "Layout del Escritorio"
+msgstr "Desktop Layout"
+
+msgid "Panel superior con menú de aplicaciones, menú global, separador y bandeja del sistema. Dock inferior flotante con gestor de tareas solo iconos."
+msgstr "Top panel with application menu, global menu, spacer, and system tray. Floating bottom dock with icon-only task manager."
+
+msgid "Panel inferior con menú de aplicaciones y gestor de tareas solo iconos centrados, más bandeja del sistema y reloj a la derecha."
+msgstr "Bottom panel with centered application launcher and icon-only task manager, plus system tray and clock on the right."
+
+msgid "Panel inferior clásico con lanzador de aplicaciones a la izquierda, gestor de tareas tradicional con etiquetas y bandeja a la derecha."
+msgstr "Classic bottom panel with left-aligned application launcher, traditional task manager with labels, and tray on the right."
+
+msgid "Antes de %1 (%2/%3 %4:%5)"
+msgstr "Before %1 (%2/%3 %4:%5)"
+
+msgid "Respaldo automático antes de cambiar layout"
+msgstr "Auto backup before changing layout"
+
+msgid "Crear snapshot rápido de respaldo antes de cambiar el layout"
+msgstr "Create a quick backup snapshot before changing layout"
+
+msgid "Aplicar"
+msgstr "Apply"
+
+msgid "KRestore — Snapshots de Plasma"
+msgstr "KRestore — Plasma Snapshots"
+
+msgid "Global"
+msgstr "Global"
+
+msgid "Wallpapers"
+msgstr "Wallpapers"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Idioma / Language:"
+msgstr "Language / Idioma:"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Seleccionar imagen de vista previa"
+msgstr "Select preview image"
+
+msgid "Imágenes (*.png *.jpg *.jpeg *.webp)"
+msgstr "Images (*.png *.jpg *.jpeg *.webp)"
+
+msgid "Editar Snapshot"
+msgstr "Edit Snapshot"
+
+msgid "Nombre:"
+msgstr "Name:"
+
+msgid "Eliminar Snapshot"
+msgstr "Delete Snapshot"
+
+msgid "¿Seguro que deseas eliminar «%1»? Esta acción no se puede deshacer."
+msgstr "Are you sure you want to delete \"%1\"? This action cannot be undone."
+
+msgid "Detalles del Snapshot"
+msgstr "Snapshot Details"
+
+msgid "Tema Plasma:"
+msgstr "Plasma Theme:"
+
+msgid "Esquema de colores:"
+msgstr "Color Scheme:"
+
+msgid "Iconos:"
+msgstr "Icons:"
+
+msgid "Cursores:"
+msgstr "Cursors:"
+
+msgid "Decoración:"
+msgstr "Decoration:"
+
+msgid "Fondo de pantalla:"
+msgstr "Wallpaper:"
+
+msgid "Paneles:"
+msgstr "Panels:"
+
+msgid "Look & Feel:"
+msgstr "Look & Feel:"
+
+msgid "Global — Snapshots de Plasma"
+msgstr "Global — Plasma Snapshots"
+
+msgid "Aplicar Script / Carpeta"
+msgstr "Apply Script / Folder"
+
+msgid "<b>Actual:</b> Plasma %1 • Colores %2 • Iconos %3 • Cursores %4 • Paneles: %5"
+msgstr "<b>Current:</b> Plasma %1 • Colors %2 • Icons %3 • Cursors %4 • Panels: %5"
+
+msgid "Actualizar lectura actual"
+msgstr "Refresh current summary"
+
+msgid "Nuevo Snapshot"
+msgstr "New Snapshot"
+
+msgid "Capturar estado actual"
+msgstr "Capture current state"
+
+msgid "Sin captura previa"
+msgstr "No preview screenshot"
+
+msgid "Activo"
+msgstr "Active"
+
+msgid "Tomar nueva captura del escritorio"
+msgstr "Take new desktop screenshot"
+
+msgid "Elegir imagen personalizada"
+msgstr "Choose custom image"
+
+msgid "Renombrar / Editar"
+msgstr "Rename / Edit"
+
+msgid "Eliminar snapshot"
+msgstr "Delete snapshot"
+
+msgid "%1 • %2"
+msgstr "%1 • %2"
+
+msgid "Reaplicar"
+msgstr "Reapply"
+
+msgid "Ver detalles del snapshot"
+msgstr "View snapshot details"
+
+msgid "Actualizar lista"
+msgstr "Refresh list"
+
+msgid "Seleccionar nuevo Wallpaper"
+msgstr "Select new Wallpaper"
+
+msgid "Imágenes (*.png *.jpg *.jpeg *.webp *.avif *.heic)"
+msgstr "Images (*.png *.jpg *.jpeg *.webp *.avif *.heic)"
+
+msgid "<b>Monitor:</b>"
+msgstr "<b>Monitor:</b>"
+
+msgid "<b>Aplicar en:</b>"
+msgstr "<b>Apply to:</b>"
+
+msgid "Pantalla de login (pedirá contraseña)"
+msgstr "Login screen (asks for password)"
+
+msgid "Nuevo Wallpaper"
+msgstr "New Wallpaper"
+
+msgid "Añadir imagen local"
+msgstr "Add local image"

@@ -80,6 +80,41 @@ Kirigami.ApplicationWindow {
                 }
             }
         ]
+
+        footer: ColumnLayout {
+            spacing: 4
+            QQC2.Label {
+                text: i18n("Idioma / Language:")
+                font: Kirigami.Theme.smallFont
+                opacity: 0.75
+            }
+            QQC2.ComboBox {
+                id: langCombo
+                Layout.fillWidth: true
+                textRole: "label"
+                valueRole: "code"
+                model: [
+                    { code: "system", label: i18n("Sistema") },
+                    { code: "es", label: "Español" },
+                    { code: "en", label: "English" }
+                ]
+                Component.onCompleted: {
+                    var cur = snapshotManager.uiLanguage()
+                    for (var i = 0; i < model.length; i++) {
+                        if (model[i].code === cur) {
+                            currentIndex = i
+                            break
+                        }
+                    }
+                }
+                onActivated: {
+                    var chosen = model[currentIndex].code
+                    if (chosen !== snapshotManager.uiLanguage()) {
+                        snapshotManager.setUiLanguage(chosen)
+                    }
+                }
+            }
+        }
     }
 
     CreateSnapshotDialog {

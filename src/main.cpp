@@ -2,22 +2,41 @@
 #include "wallpaperlayoutmanager.h"
 
 #include <KAboutData>
+#include <KConfig>
+#include <KConfigGroup>
 #include <KIconTheme>
 #include <KLocalizedContext>
 #include <KLocalizedString>
 
 #include <QApplication>
 #include <QIcon>
+#include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
 
 int main(int argc, char *argv[])
 {
+    {
+        KConfig cfg(QStringLiteral("krestorerc"), KConfig::SimpleConfig);
+        const QString lang = cfg.group(QStringLiteral("General")).readEntry(QStringLiteral("Language"), QStringLiteral("system"));
+        if (lang == QStringLiteral("es") || lang == QStringLiteral("en")) {
+            qputenv("LANGUAGE", lang.toUtf8());
+            QLocale::setDefault(QLocale(lang));
+        }
+    }
+
     KIconTheme::initTheme();
     QApplication app(argc, argv);
 
     KLocalizedString::setApplicationDomain("krestore");
+    {
+        KConfig cfg(QStringLiteral("krestorerc"), KConfig::SimpleConfig);
+        const QString lang = cfg.group(QStringLiteral("General")).readEntry(QStringLiteral("Language"), QStringLiteral("system"));
+        if (lang == QStringLiteral("es") || lang == QStringLiteral("en")) {
+            KLocalizedString::setLanguages({lang});
+        }
+    }
 
     KAboutData aboutData(
         QStringLiteral("krestore"),

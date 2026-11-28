@@ -47,6 +47,8 @@ public:
     Q_INVOKABLE void stopCustomizationScript();
     Q_INVOKABLE void clearScriptOutput();
     Q_INVOKABLE QVariantMap inspectCurrentConfig() const;
+    Q_INVOKABLE QString uiLanguage() const;
+    Q_INVOKABLE void setUiLanguage(const QString &lang);
 
 Q_SIGNALS:
     void activeSnapshotIdChanged();

@@ -109,3 +109,5 @@ configure_file(
 
 install(TARGETS krestore ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.krestore.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+
+ki18n_install(po)
