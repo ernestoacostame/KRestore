@@ -24,6 +24,11 @@ Kirigami.ScrollablePage {
 
     property var layouts: [
         {
+            id: "plasma",
+            name: i18n("Plasma por defecto"),
+            subtitle: i18n("Panel inferior estándar de KDE Plasma con lanzador de aplicaciones, paginador de escritorios, gestor de tareas solo iconos, bandeja del sistema y reloj.")
+        },
+        {
             id: "macos",
             name: i18n("Estilo macOS"),
             subtitle: i18n("Panel superior con menú de aplicaciones, menú global, separador y bandeja del sistema. Dock inferior flotante con gestor de tareas solo iconos.")
@@ -40,8 +45,24 @@ Kirigami.ScrollablePage {
         }
     ]
 
+    property string pendingLayoutId: ""
+
+    Connections {
+        target: snapshotManager
+        function onOperationFinished(success, message) {
+            if (page.pendingLayoutId.length > 0) {
+                var lid = page.pendingLayoutId
+                page.pendingLayoutId = ""
+                if (success) {
+                    wallpaperLayoutManager.applyLayout(lid, preserveTaskManagerCheck.checked)
+                }
+            }
+        }
+    }
+
     function applySelectedLayout(layoutId, layoutName) {
         if (backupBeforeLayout.checked) {
+            page.pendingLayoutId = layoutId
             var now = new Date()
             var pad = function(n) { return n < 10 ? "0" + n : String(n) }
             var snapName = i18n("Antes de %1 (%2/%3 %4:%5)",
@@ -49,8 +70,9 @@ Kirigami.ScrollablePage {
                                 pad(now.getDate()), pad(now.getMonth() + 1),
                                 pad(now.getHours()), pad(now.getMinutes()))
             snapshotManager.createSnapshot(snapName, i18n("Respaldo automático antes de cambiar layout"), false, false, true)
+        } else {
+            wallpaperLayoutManager.applyLayout(layoutId, preserveTaskManagerCheck.checked)
         }
-        wallpaperLayoutManager.applyLayout(layoutId)
     }
 
     ColumnLayout {
@@ -83,17 +105,29 @@ Kirigami.ScrollablePage {
 
         Kirigami.AbstractCard {
             Layout.fillWidth: true
-            contentItem: RowLayout {
-                spacing: Kirigami.Units.mediumSpacing
-                Kirigami.Icon {
-                    source: "preferences-desktop-display"
-                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                }
-                QQC2.CheckBox {
-                    id: backupBeforeLayout
+            contentItem: ColumnLayout {
+                spacing: Kirigami.Units.smallSpacing
+
+                RowLayout {
                     Layout.fillWidth: true
-                    text: i18n("Crear snapshot rápido de respaldo antes de cambiar el layout")
+                    spacing: Kirigami.Units.mediumSpacing
+                    Kirigami.Icon {
+                        source: "preferences-desktop-display"
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                    }
+                    QQC2.CheckBox {
+                        id: backupBeforeLayout
+                        Layout.fillWidth: true
+                        text: i18n("Crear snapshot rápido de respaldo antes de cambiar el layout")
+                        checked: true
+                    }
+                }
+
+                QQC2.CheckBox {
+                    id: preserveTaskManagerCheck
+                    Layout.fillWidth: true
+                    text: i18n("Conservar aplicaciones fijadas y configuración del gestor de tareas (desmarcar para crear desde cero)")
                     checked: true
                 }
             }
@@ -209,9 +243,9 @@ Kirigami.ScrollablePage {
                                 }
                             }
 
-                            // Windows 10 left-aligned bottom panel
+                            // Plasma default & Windows 10 left-aligned bottom panel
                             Rectangle {
-                                visible: modelData.id === "win10"
+                                visible: modelData.id === "win10" || modelData.id === "plasma"
                                 anchors.bottom: parent.bottom
                                 anchors.left: parent.left
                                 anchors.right: parent.right
@@ -223,10 +257,16 @@ Kirigami.ScrollablePage {
                                     anchors.leftMargin: 8
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: 6
-                                    Rectangle { width: 14; height: 14; radius: 2; color: Kirigami.Theme.highlightColor }
+                                    Rectangle { width: 14; height: 14; radius: modelData.id === "plasma" ? 7 : 2; color: Kirigami.Theme.highlightColor }
                                     Repeater {
-                                        model: 3
-                                        Rectangle { width: 32; height: 12; radius: 2; color: Kirigami.Theme.textColor; opacity: 0.4 }
+                                        model: modelData.id === "plasma" ? 4 : 3
+                                        Rectangle {
+                                            width: modelData.id === "plasma" ? 14 : 32
+                                            height: modelData.id === "plasma" ? 14 : 12
+                                            radius: modelData.id === "plasma" ? 3 : 2
+                                            color: Kirigami.Theme.textColor
+                                            opacity: 0.4
+                                        }
                                     }
                                 }
                                 Rectangle {

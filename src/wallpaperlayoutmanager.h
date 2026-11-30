@@ -28,7 +28,7 @@ public:
                                     bool applyDesktop,
                                     bool applyLockScreen,
                                     bool applyLoginScreen);
-    Q_INVOKABLE void applyLayout(const QString &layoutId);
+    Q_INVOKABLE void applyLayout(const QString &layoutId, bool preserveTaskManager = true);
 
 Q_SIGNALS:
     void wallpapersChanged();

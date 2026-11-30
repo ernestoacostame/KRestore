@@ -590,3 +590,12 @@ msgstr "Ocultar panel lateral"
 
 msgid "Mostrar panel lateral"
 msgstr "Mostrar panel lateral"
+
+msgid "Conservar aplicaciones fijadas y configuración del gestor de tareas (desmarcar para crear desde cero)"
+msgstr "Conservar aplicaciones fijadas y configuración del gestor de tareas (desmarcar para crear desde cero)"
+
+msgid "Plasma por defecto"
+msgstr "Plasma por defecto"
+
+msgid "Panel inferior estándar de KDE Plasma con lanzador de aplicaciones, paginador de escritorios, gestor de tareas solo iconos, bandeja del sistema y reloj."
+msgstr "Panel inferior estándar de KDE Plasma con lanzador de aplicaciones, paginador de escritorios, gestor de tareas solo iconos, bandeja del sistema y reloj."

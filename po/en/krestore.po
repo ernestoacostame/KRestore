@@ -440,3 +440,12 @@ msgstr "Hide sidebar"
 
 msgid "Mostrar panel lateral"
 msgstr "Show sidebar"
+
+msgid "Conservar aplicaciones fijadas y configuración del gestor de tareas (desmarcar para crear desde cero)"
+msgstr "Preserve pinned apps and task manager settings (uncheck to start from scratch)"
+
+msgid "Plasma por defecto"
+msgstr "Default Plasma"
+
+msgid "Panel inferior estándar de KDE Plasma con lanzador de aplicaciones, paginador de escritorios, gestor de tareas solo iconos, bandeja del sistema y reloj."
+msgstr "Standard KDE Plasma bottom panel with application launcher, virtual desktop pager, icon-only task manager, system tray, and clock."

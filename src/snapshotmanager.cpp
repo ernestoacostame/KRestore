@@ -182,6 +182,8 @@ QStringList SnapshotManager::trackedConfigFiles()
         QStringLiteral("breezerc"),
         QStringLiteral("klassyrc"),
         QStringLiteral("lightlyrc"),
+        QStringLiteral("auroraerc"),
+        QStringLiteral("oxygenrc"),
         QStringLiteral("Trolltech.conf"),
         QStringLiteral("kded6rc"),
         QStringLiteral("kded5rc"),
@@ -197,6 +199,8 @@ QStringList SnapshotManager::trackedOptionalCleanFiles()
         QStringLiteral("breezerc"),
         QStringLiteral("klassyrc"),
         QStringLiteral("lightlyrc"),
+        QStringLiteral("auroraerc"),
+        QStringLiteral("oxygenrc"),
         QStringLiteral("kwinrulesrc"),
         QStringLiteral("ksplashrc"),
         QStringLiteral("gtkrc"),
@@ -511,7 +515,15 @@ void SnapshotManager::createSnapshot(const QString &name,
         // Copy tracked config files
         QStringList filesToCopy = trackedConfigFiles();
         QDir cfgDir(cfgSrc);
-        const auto extraPlasma = cfgDir.entryList({QStringLiteral("plasma*"), QStringLiteral("kwin*")}, QDir::Files);
+        const auto extraPlasma = cfgDir.entryList({
+            QStringLiteral("plasma*"),
+            QStringLiteral("kwin*"),
+            QStringLiteral("breeze*"),
+            QStringLiteral("klassy*"),
+            QStringLiteral("lightly*"),
+            QStringLiteral("aurorae*"),
+            QStringLiteral("oxygen*"),
+        }, QDir::Files);
         for (const QString &f : extraPlasma) {
             if (f == QStringLiteral("plasma-nm") || f.endsWith(QStringLiteral(".lock"))) {
                 continue;
@@ -703,6 +715,7 @@ void SnapshotManager::startPlasmaShell()
     check.start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("cat"), QStringLiteral("plasma-plasmashell.service")});
     check.waitForFinished(2000);
     if (check.exitStatus() == QProcess::NormalExit && check.exitCode() == 0) {
+        QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("plasma-plasmashell.service")});
         QProcess proc;
         proc.start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("start"), QStringLiteral("plasma-plasmashell.service")});
         proc.waitForFinished(6000);
@@ -719,7 +732,17 @@ void SnapshotManager::notifyPlasmaReload(const QString &colorScheme,
     QProcess::execute(QStringLiteral("kbuildsycoca6"), {});
 
     // Apply color scheme live (clear cached key first so plasma-apply-colorscheme never skips)
-    if (!colorScheme.isEmpty()) {
+    QString effectiveScheme = colorScheme;
+    if (effectiveScheme.isEmpty()) {
+        KConfig cfg(homeConfigDir() + QStringLiteral("/kdeglobals"), KConfig::SimpleConfig);
+        const QString lnf = cfg.group(QStringLiteral("KDE")).readEntry(QStringLiteral("LookAndFeelPackage"));
+        if (!lnf.isEmpty()) {
+            effectiveScheme = lnf.contains(QStringLiteral("dark"), Qt::CaseInsensitive)
+                ? QStringLiteral("BreezeDark")
+                : QStringLiteral("BreezeLight");
+        }
+    }
+    if (!effectiveScheme.isEmpty()) {
         {
             KConfig cfg(homeConfigDir() + QStringLiteral("/kdeglobals"), KConfig::SimpleConfig);
             KConfigGroup general = cfg.group(QStringLiteral("General"));
@@ -727,7 +750,7 @@ void SnapshotManager::notifyPlasmaReload(const QString &colorScheme,
             general.deleteEntry(QStringLiteral("ColorSchemeHash"));
             cfg.sync();
         }
-        QProcess::execute(QStringLiteral("plasma-apply-colorscheme"), {colorScheme});
+        QProcess::execute(QStringLiteral("plasma-apply-colorscheme"), {effectiveScheme});
     }
 
     // Apply Plasma desktop theme live if explicitly set
@@ -754,28 +777,33 @@ void SnapshotManager::notifyPlasmaReload(const QString &colorScheme,
         QProcess::execute(QStringLiteral("plasma-apply-cursortheme"), args);
     }
 
-    // Reload KWin (window decorations, blur, effects, rules, button layout)
+    // Broadcast KDE global settings change signals (0=Palette, 3=Settings, 4=Icons) before KWin reconfigure
+    auto bus = QDBusConnection::sessionBus();
+    auto broadcastChanges = [&bus]() {
+        for (int type : {0, 3, 4}) {
+            QDBusMessage sig = QDBusMessage::createSignal(
+                QStringLiteral("/KGlobalSettings"),
+                QStringLiteral("org.kde.KGlobalSettings"),
+                QStringLiteral("notifyChange"));
+            sig << type << 0;
+            bus.send(sig);
+        }
+    };
+    broadcastChanges();
+
+    // Reload KWin (window decorations, blur, effects, rules, shadows, button layout)
     QDBusInterface kwin(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"));
     if (kwin.isValid()) {
-        kwin.call(QStringLiteral("reconfigure"));
+        kwin.call(QDBus::Block, QStringLiteral("reconfigure"));
     }
 
     // Reload kded6
     QDBusInterface kded(QStringLiteral("org.kde.kded6"), QStringLiteral("/kded"), QStringLiteral("org.kde.kded6"));
     if (kded.isValid()) {
-        kded.call(QStringLiteral("reconfigure"));
+        kded.call(QDBus::Block, QStringLiteral("reconfigure"));
     }
 
-    // Broadcast KDE global settings change signals (0=Palette, 3=Settings, 4=Icons)
-    auto bus = QDBusConnection::sessionBus();
-    for (int type : {0, 3, 4}) {
-        QDBusMessage sig = QDBusMessage::createSignal(
-            QStringLiteral("/KGlobalSettings"),
-            QStringLiteral("org.kde.KGlobalSettings"),
-            QStringLiteral("notifyChange"));
-        sig << type << 0;
-        bus.send(sig);
-    }
+    broadcastChanges();
 }
 
 void SnapshotManager::applySnapshot(const QString &id)

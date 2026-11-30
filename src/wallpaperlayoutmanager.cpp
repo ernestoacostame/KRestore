@@ -13,9 +13,11 @@
 #include <QFutureWatcher>
 #include <QGuiApplication>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QScreen>
 #include <QStandardPaths>
 #include <QTemporaryFile>
+#include <QThread>
 #include <QUrl>
 #include <QtConcurrent>
 
@@ -314,19 +316,32 @@ void WallpaperLayoutManager::applyWallpaper(const QString &imagePath,
     }));
 }
 
-void WallpaperLayoutManager::applyLayout(const QString &layoutId)
+void WallpaperLayoutManager::applyLayout(const QString &layoutId, bool preserveTaskManager)
 {
     if (m_busy) {
         return;
     }
 
-    QString script;
+    QString panelScript;
     QString label;
 
-    if (layoutId == QStringLiteral("macos")) {
+    if (layoutId == QStringLiteral("plasma")) {
+        label = i18n("Plasma por defecto");
+        panelScript = QStringLiteral(
+            "var bar = new Panel('org.kde.panel');"
+            "bar.location = 'bottom';"
+            "bar.height = 44;"
+            "bar.floating = false;"
+            "bar.addWidget('org.kde.plasma.kickoff');"
+            "bar.addWidget('org.kde.plasma.pager');"
+            "var taskWidget = bar.addWidget('org.kde.plasma.icontasks');"
+            "bar.addWidget('org.kde.plasma.marginsseparator');"
+            "bar.addWidget('org.kde.plasma.systemtray');"
+            "bar.addWidget('org.kde.plasma.digitalclock');"
+            "bar.addWidget('org.kde.plasma.showdesktop');");
+    } else if (layoutId == QStringLiteral("macos")) {
         label = i18n("Estilo macOS");
-        script = QStringLiteral(
-            "panels().forEach(function(p) { p.remove(); });"
+        panelScript = QStringLiteral(
             "var top = new Panel('org.kde.panel');"
             "top.location = 'top';"
             "top.height = 28;"
@@ -342,32 +357,30 @@ void WallpaperLayoutManager::applyLayout(const QString &layoutId)
             "dock.floating = true;"
             "dock.lengthMode = 'fit';"
             "dock.alignment = 'center';"
-            "dock.addWidget('org.kde.plasma.icontasks');");
+            "var taskWidget = dock.addWidget('org.kde.plasma.icontasks');");
     } else if (layoutId == QStringLiteral("win11")) {
         label = i18n("Estilo Windows 11");
-        script = QStringLiteral(
-            "panels().forEach(function(p) { p.remove(); });"
+        panelScript = QStringLiteral(
             "var bar = new Panel('org.kde.panel');"
             "bar.location = 'bottom';"
             "bar.height = 46;"
             "bar.floating = false;"
             "bar.addWidget('org.kde.plasma.panelspacer');"
             "bar.addWidget('org.kde.plasma.kickoff');"
-            "bar.addWidget('org.kde.plasma.icontasks');"
+            "var taskWidget = bar.addWidget('org.kde.plasma.icontasks');"
             "bar.addWidget('org.kde.plasma.panelspacer');"
             "bar.addWidget('org.kde.plasma.systemtray');"
             "bar.addWidget('org.kde.plasma.digitalclock');"
             "bar.addWidget('org.kde.plasma.showdesktop');");
     } else if (layoutId == QStringLiteral("win10")) {
         label = i18n("Estilo Windows 10");
-        script = QStringLiteral(
-            "panels().forEach(function(p) { p.remove(); });"
+        panelScript = QStringLiteral(
             "var bar = new Panel('org.kde.panel');"
             "bar.location = 'bottom';"
             "bar.height = 44;"
             "bar.floating = false;"
             "bar.addWidget('org.kde.plasma.kickoff');"
-            "bar.addWidget('org.kde.plasma.taskmanager');"
+            "var taskWidget = bar.addWidget('org.kde.plasma.taskmanager');"
             "bar.addWidget('org.kde.plasma.panelspacer');"
             "bar.addWidget('org.kde.plasma.systemtray');"
             "bar.addWidget('org.kde.plasma.digitalclock');"
@@ -375,6 +388,44 @@ void WallpaperLayoutManager::applyLayout(const QString &layoutId)
     } else {
         return;
     }
+
+    const QString script = QStringLiteral(
+        "var savedGeneral = {};"
+        "if (%1) {"
+        "  var existingPanels = panels();"
+        "  for (var i = 0; i < existingPanels.length; i++) {"
+        "    var ws = existingPanels[i].widgets();"
+        "    for (var j = 0; j < ws.length; j++) {"
+        "      var w = ws[j];"
+        "      if (w.type === 'org.kde.plasma.icontasks' || w.type === 'org.kde.plasma.taskmanager') {"
+        "        w.currentConfigGroup = ['General'];"
+        "        var keys = w.configKeys;"
+        "        for (var k = 0; k < keys.length; k++) {"
+        "          savedGeneral[keys[k]] = w.readConfig(keys[k]);"
+        "        }"
+        "        break;"
+        "      }"
+        "    }"
+        "    if (Object.keys(savedGeneral).length > 0) break;"
+        "  }"
+        "}"
+        "panels().forEach(function(p) { p.remove(); });"
+        "%2"
+        "if (%1 && typeof taskWidget !== 'undefined') {"
+        "  taskWidget.currentConfigGroup = ['General'];"
+        "  for (var key in savedGeneral) {"
+        "    if (savedGeneral.hasOwnProperty(key)) {"
+        "      var val = savedGeneral[key];"
+        "      if (key === 'launchers' && typeof val === 'string') {"
+        "        taskWidget.writeConfig(key, val.length > 0 ? val.split(',') : []);"
+        "      } else {"
+        "        taskWidget.writeConfig(key, val);"
+        "      }"
+        "    }"
+        "  }"
+        "  taskWidget.reloadConfig();"
+        "}")
+        .arg(preserveTaskManager ? QStringLiteral("true") : QStringLiteral("false"), panelScript);
 
     setBusy(true, i18n("Aplicando layout «%1»…", label));
 
@@ -388,7 +439,37 @@ void WallpaperLayoutManager::applyLayout(const QString &layoutId)
             : i18n("No se pudo aplicar el layout (¿plasmashell activo?)."));
     });
 
-    watcher->setFuture(QtConcurrent::run([script]() {
+    watcher->setFuture(QtConcurrent::run([script, preserveTaskManager]() {
+        const QString appletsRc = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+            + QStringLiteral("/plasma-org.kde.plasma.desktop-appletsrc");
+
+        // Read existing icontasks/taskmanager General config directly from appletsrc as reliable backup
+        QMap<QString, QString> savedTaskConfig;
+        if (preserveTaskManager && QFileInfo::exists(appletsRc)) {
+            KConfig cfg(appletsRc, KConfig::SimpleConfig);
+            KConfigGroup containments(&cfg, QStringLiteral("Containments"));
+            for (const QString &cid : containments.groupList()) {
+                KConfigGroup appletsGroup = containments.group(cid).group(QStringLiteral("Applets"));
+                for (const QString &aid : appletsGroup.groupList()) {
+                    KConfigGroup aGroup = appletsGroup.group(aid);
+                    const QString plugin = aGroup.readEntry(QStringLiteral("plugin"));
+                    if (plugin == QStringLiteral("org.kde.plasma.icontasks")
+                        || plugin == QStringLiteral("org.kde.plasma.taskmanager")) {
+                        KConfigGroup genGroup = aGroup.group(QStringLiteral("Configuration"))
+                                                      .group(QStringLiteral("General"));
+                        const auto entries = genGroup.entryMap();
+                        if (!entries.isEmpty()) {
+                            savedTaskConfig = entries;
+                            break;
+                        }
+                    }
+                }
+                if (!savedTaskConfig.isEmpty()) {
+                    break;
+                }
+            }
+        }
+
         QDBusInterface plasma(QStringLiteral("org.kde.plasmashell"),
                               QStringLiteral("/PlasmaShell"),
                               QStringLiteral("org.kde.PlasmaShell"));
@@ -396,6 +477,44 @@ void WallpaperLayoutManager::applyLayout(const QString &layoutId)
             return false;
         }
         QDBusReply<void> reply = plasma.call(QStringLiteral("evaluateScript"), script);
-        return reply.isValid();
+        if (!reply.isValid()) {
+            return false;
+        }
+
+        // Ensure launchers & General config persist in appletsrc and reload plasmashell
+        if (preserveTaskManager && !savedTaskConfig.isEmpty()) {
+            QThread::msleep(400);
+            QProcess stopProc;
+            stopProc.start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("stop"), QStringLiteral("plasma-plasmashell.service")});
+            stopProc.waitForFinished(5000);
+
+            if (QFileInfo::exists(appletsRc)) {
+                KConfig cfg(appletsRc, KConfig::SimpleConfig);
+                KConfigGroup containments(&cfg, QStringLiteral("Containments"));
+                for (const QString &cid : containments.groupList()) {
+                    KConfigGroup appletsGroup = containments.group(cid).group(QStringLiteral("Applets"));
+                    for (const QString &aid : appletsGroup.groupList()) {
+                        KConfigGroup aGroup = appletsGroup.group(aid);
+                        const QString plugin = aGroup.readEntry(QStringLiteral("plugin"));
+                        if (plugin == QStringLiteral("org.kde.plasma.icontasks")
+                            || plugin == QStringLiteral("org.kde.plasma.taskmanager")) {
+                            KConfigGroup genGroup = aGroup.group(QStringLiteral("Configuration"))
+                                                          .group(QStringLiteral("General"));
+                            for (auto it = savedTaskConfig.cbegin(); it != savedTaskConfig.cend(); ++it) {
+                                genGroup.writeEntry(it.key(), it.value());
+                            }
+                        }
+                    }
+                }
+                cfg.sync();
+            }
+
+            QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("plasma-plasmashell.service")});
+            QProcess startProc;
+            startProc.start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("start"), QStringLiteral("plasma-plasmashell.service")});
+            startProc.waitForFinished(5000);
+        }
+
+        return true;
     }));
 }
